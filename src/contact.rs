@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 use std::fs;
+mod input;
 
 #[derive(Serialize, Deserialize)]
 pub struct Contact {
@@ -20,4 +21,22 @@ pub fn save_contacts(contacts: &Vec<Contact>) {
     let json = serde_json::to_string_pretty(contacts).expect("Error convirtiendo contactos a JSON");
 
     fs::write("contacts.json", json).expect("Error guardando contactos");
+}
+
+fn add_contact(list: &mut Vec<Contact>) {
+    loop {
+        println!();
+        println!("Nombre:");
+        let contact = read_input();
+        if list.iter().any(|c| c == &contact) {
+            println!("Ese contacto ya existe.");
+        } else if contact == "" {
+            println!("No puedes agregar un contacto vacío")
+        } else {
+            list.push(contact);
+            println!("Contacto agregado.");
+            print_menu();
+            break;
+        }
+    }
 }
